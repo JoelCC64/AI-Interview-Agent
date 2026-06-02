@@ -1,0 +1,11 @@
+python-dotenv
+google-generativeai
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pandas
+pydantic
+pytest
+pytest-asyncio
+httpx

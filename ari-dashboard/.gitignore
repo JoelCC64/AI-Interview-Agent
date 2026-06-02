@@ -1,0 +1,5 @@
+#Virtual enviroment
+prueba_2/
+.env
+#Python artifacts
+__pycache__/

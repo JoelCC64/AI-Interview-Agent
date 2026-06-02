@@ -1,0 +1,61 @@
+{
+    "job_id": 1,
+    "job_title": "Python Developer",
+    "questions": [
+        {
+            "id": 1,
+            "text": "Can you explain the difference between lists and tuples in Python?",
+            "relevance_weight": "basic",
+            "expected_response": "Lists are mutable sequences while tuples are immutable. Lists use square brackets [] and can be modified after creation, while tuples use parentheses () and cannot be modified after creation.",
+            "evaluation_criteria": [
+                "Understanding of mutability",
+                "Knowledge of syntax differences",
+                "Practical use cases mentioned"
+            ]
+        },
+        {
+            "id": 2,
+            "text": "How do you handle dependencies in Python projects?",
+            "relevance_weight": "intermediate",
+            "expected_response": "Dependencies in Python are typically managed using requirements.txt or setup.py files, along with virtual environments. pip is used to install packages listed in requirements.txt.",
+            "evaluation_criteria": [
+                "Knowledge of package management",
+                "Understanding of virtual environments",
+                "Best practices mentioned"
+            ]
+        },
+        {
+            "id": 3,
+            "text": "Explain the concept of decorators in Python and provide an example.",
+            "relevance_weight": "advanced",
+            "expected_response": "Decorators are functions that modify the behavior of other functions. They use the @syntax and are a form of metaprogramming. Common uses include logging, timing functions, and access control.",
+            "evaluation_criteria": [
+                "Understanding of decorator syntax",
+                "Knowledge of use cases",
+                "Ability to explain with example"
+            ]
+        },
+        {
+            "id": 4,
+            "text": "How do you handle errors and exceptions in Python?",
+            "relevance_weight": "intermediate",
+            "expected_response": "Errors are handled using try-except blocks. You can catch specific exceptions, use multiple except blocks, and include finally clauses for cleanup code.",
+            "evaluation_criteria": [
+                "Knowledge of try-except syntax",
+                "Understanding of exception types",
+                "Best practices in error handling"
+            ]
+        },
+        {
+            "id": 5,
+            "text": "What is your experience with Python web frameworks?",
+            "relevance_weight": "intermediate",
+            "expected_response": "Knowledge of frameworks like Django, Flask, or FastAPI, including their use cases, differences, and experience building web applications.",
+            "evaluation_criteria": [
+                "Framework knowledge",
+                "Practical experience",
+                "Understanding of differences"
+            ]
+        }
+    ]
+}

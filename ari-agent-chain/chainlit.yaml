@@ -1,0 +1,28 @@
+# Chainlit configuration
+# See https://docs.chainlit.io/reference/config
+
+# App configuration
+name: "ARI - AI Recruitment Interview"
+description: "AI-powered recruitment interview platform"
+
+# UI Configuration
+ui:
+  name: "ARI - AI Recruitment Interview"
+  description: "AI-powered recruitment interview platform"
+  
+# Session Configuration  
+session:
+  timeout: 3600
+
+# Features Configuration
+features:
+  # Completely disable persistence
+  data_persistence: false
+  
+# Disable telemetry and observability
+project:
+  enable_telemetry: false
+
+# Disable Literal AI integration
+literal:
+  enabled: false

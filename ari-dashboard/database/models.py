@@ -1,0 +1,56 @@
+from sqlalchemy import Column, String, Text, TIMESTAMP, ForeignKey, Integer, DECIMAL
+from sqlalchemy.sql import func
+from database.db import Base
+
+class JobPosition(Base):
+    __tablename__ = "job_positions"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    title = Column(String, nullable=False)
+    description = Column(Text)
+    created_at = Column(TIMESTAMP, server_default=func.now())
+
+class User(Base):
+    __tablename__ = "users"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    full_name = Column(String, default="Anonymous", nullable=False)
+    email = Column(String, unique=True, nullable=False, default="anonymous@example.com")
+    created_at = Column(TIMESTAMP, server_default=func.now())
+    updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+
+class Interview(Base):
+    __tablename__ = "interviews"
+    id = Column(String(40), primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    score_total = Column(DECIMAL(5, 2), default=0.0)
+    final_feedback = Column(Text)
+    status = Column(String, default='COMPLETED', nullable=False)
+    created_at = Column(TIMESTAMP, server_default=func.now())
+    updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+
+class Question(Base):
+    __tablename__ = "questions"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    text = Column(Text, nullable=False)
+    job_position_id = Column(Integer, ForeignKey("job_positions.id"))
+    relevance_weight = Column(Integer, nullable=True)
+    expected_response = Column(String)
+    notes = Column(Text, nullable=True)
+    created_at = Column(TIMESTAMP, server_default=func.now())
+
+class ResponseMetadata(Base):
+    __tablename__ = "responses_metadata"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    interview_id = Column(String(40), ForeignKey("interviews.id"))
+    question_id = Column(Integer, ForeignKey("questions.id"))
+    answer_text = Column(Text)
+    created_at = Column(TIMESTAMP, server_default=func.now())
+    updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+
+class ResponseEvaluation(Base):
+    __tablename__ = "response_evaluations"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    response_id = Column(Integer, ForeignKey("responses_metadata.id"))
+    score = Column(DECIMAL(5, 2), default=0.0)
+    calc_score = Column(DECIMAL(5, 2))
+    llm_feedback = Column(Text)
+    created_at = Column(TIMESTAMP, server_default=func.now())

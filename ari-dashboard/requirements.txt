@@ -1,0 +1,9 @@
+sqlalchemy
+psycopg2-binary
+python-dotenv
+streamlit
+pandas
+google-generativeai
+fastapi
+uvicorn[standard]
+sqlalchemy
